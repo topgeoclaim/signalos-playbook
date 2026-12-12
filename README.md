@@ -74,8 +74,8 @@ Most AI marketing tools fail professional B2B brands for two opposite reasons:
 flowchart LR
     A["Human Brief / Schedule / Inbound Signals"] --> B["COS (Dispatcher)<br/>Opens handoff card, sets owner & done test"]
     B --> C1["Content Desk (x2)<br/>Research, sourced answers, visual packs"]
-    B --> C2["CTO Desk<br/>Site structure, sitemap, llms.txt, JSON-LD"]
-    C1 --> D["CQA (Independent Gate)<br/>Fact check, hash lock, min review time"]
+    B --> C2["CTO Desk<br/>Site structure, sitemap, llms.txt, JSON-LD, code/3D visuals"]
+    C1 --> D["CQA (Independent Gate)<br/>Fact check, visual 5-point gate, hash lock"]
     D -->|Reject with exact diff| B
     D -->|PASS with SHA-256| E["Publishing Desk (x2)<br/>Brand-isolated channel publishing"]
     E --> F["CQA Zero-Auth Readback<br/>Unauthenticated HTTP check -> live-verified ledger"]
@@ -84,7 +84,7 @@ flowchart LR
     G --> B
 ```
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for the full governance model, role boundaries, and zero-auth readback design.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full governance model, role boundaries, code/3D visual production pipeline, and zero-auth readback design.
 
 ---
 
@@ -93,6 +93,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full governance model, role bound
 | Pillar | What It Prevents | How SignalOS Enforces It |
 |---|---|---|
 | **Independent CQA Gate** | Hallucinations, unverified claims, rubber-stamping | Separate reviewer agent checks source links, SHA-256 content hash, and enforces a minimum review duration before issuing `PASS`. |
+| **Code-Rendered Visuals & 3D/2D Hybrid** | Garbled AI text, blurry UI overlays, generic slop | Monospace terminal logs, charts, and vector carousels are rendered in code (HTML/SVG/Canvas), paired with optional Blender 3D (`bpy`/EEVEE) backdrops and a mandatory 5-point visual CQA gate. |
 | **Zero-Auth Public Readback** | "Published" lies, draft-only URLs, broken links | After publishing, CQA fetches the live URL **without login/session cookies**, verifies HTTP 200 and body match, and logs it to `live-verified.md`. |
 | **Strict Brand Isolation** | Cross-brand contamination, personal account leaks | Each brand has isolated context files, prohibited terms, and dedicated brand channels. Personal accounts are hard-blocked. |
 | **Anti-Patch SOP Discipline** | Contradictory rules piling up over time | Rules live in a single canonical SOP edited in place with version bumps (`v2.0`, `v2.1`) rather than appending overriding footnotes. |
@@ -125,7 +126,7 @@ SignalOS is open-core under the MIT License. You can deploy the entire methodolo
 ```text
 signalos-playbook/
 ├── README.md                        # Overview, CLI quickstart, self-host vs managed
-├── ARCHITECTURE.md                  # Deep dive: 11-agent roles, boundaries & anti-drift rules
+├── ARCHITECTURE.md                  # Deep dive: roles, visual production layer & anti-drift rules
 ├── CONTRIBUTING.md                  # How to contribute rubrics, scripts & vertical playbooks
 ├── LICENSE                          # MIT License
 ├── tools/
@@ -136,7 +137,7 @@ signalos-playbook/
 │   └── signalos-wordmark-dark.svg   # Dark-mode README wordmark
 └── templates/
     ├── SOP-TEMPLATE.md              # Fork-ready Multi-Agent GEO SOP (v2.0 structure)
-    └── CQA-CHECKLIST.md             # Independent acceptance & zero-auth readback rubric
+    └── CQA-CHECKLIST.md             # Independent acceptance, 5-point visual gate & readback rubric
 ```
 
 ---
@@ -149,7 +150,7 @@ signalos-playbook/
 4. **Wire at least 4 distinct roles** in your agent runtime (OpenBot, LangGraph, CrewAI, or custom):
    - **Dispatcher (COS)** — owns task cards and completion criteria.
    - **Producer (Content / CTO)** — drafts assets or technical PRs; cannot publish.
-   - **Independent QA (CQA)** — verifies facts, hashes, and runs `signalos_check.py` for zero-auth readback.
+   - **Independent QA (CQA)** — verifies facts, visual checks, hashes, and runs `signalos_check.py` for zero-auth readback.
    - **Publisher** — publishes only CQA-signed artifacts.
 5. **Run a 14-day baseline** across major AI search engines (ChatGPT, Perplexity, Gemini, Claude, Copilot, Google AI Overviews) before changing your SOP.
 
@@ -160,6 +161,7 @@ signalos-playbook/
 We are actively looking for contributors in the GEO, SEO, and Multi-Agent Systems community:
 
 - [x] **Automated Zero-Auth Readback CLI** (`tools/signalos_check.py` — v1 live! PRs welcome for multi-URL batch mode & CSV/HTML export)
+- [x] **Code-Rendered Visual & 5-Point Visual CQA Standard** (HTML/SVG vector carousels, Blender 3D + 2D UI hybrid pipeline in `ARCHITECTURE.md` & `templates/CQA-CHECKLIST.md`)
 - [ ] **20-Question AI Visibility Retest Harness** (structured JSON/CSV rubric for weekly multi-LLM citation tracking)
 - [ ] **Vertical Compliance Packs** (CQA guardrails for Legal, Medical/Clinics, Accounting/Tax, and B2B SaaS)
 - [ ] **Framework Adapters** (reference configs for OpenBot, CrewAI, LangGraph, and AutoGen)
