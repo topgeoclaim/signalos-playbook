@@ -16,6 +16,8 @@ This document explains how **SignalOS** structures an 11-agent autonomous growth
 | **Distribution** | **Publishing / Publishing-2** | Publishes CQA-approved artifacts to brand-owned channels and returns public URLs | Cannot publish anything without a matching CQA `PASS` hash |
 | **Inbound Interfaces** | **X / WhatsApp / Telegram** | Captures human links, voice/text briefs, and quick commands into the COS queue | Cannot bypass COS or CQA for publishing |
 
+If you use multi-provider failover, keep the same review and approval checks when switching providers.
+
 ---
 
 ## 2. Production Priority (Capacity Degrade Rule)

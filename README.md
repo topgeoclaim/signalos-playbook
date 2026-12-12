@@ -61,7 +61,7 @@ Add `--json` for CI / CQA automation pipelines. Real output on `topgeoclaim.com`
 ## Why SignalOS?
 
 Most AI marketing tools fail professional B2B brands for two opposite reasons:
-1. **GEO monitoring dashboards** show you where you are invisible in ChatGPT, Perplexity, and Google AI Overviews, but leave all execution to manual teams.
+1. **GEO monitoring dashboards** show you where you are invisible in AI search results, but leave all execution to manual teams.
 2. **Generic AI content agents** generate high volume, but hallucinate facts, break brand voice, and publish unverified claims that regulated or high-trust businesses cannot risk.
 
 **SignalOS** solves this with **separation of powers**: the agent that writes content can never approve it, the agent that approves it can never publish it, and nothing counts as "done" until an independent agent fetches the live public URL without cookies or login state and verifies the exact published text.
@@ -152,7 +152,7 @@ signalos-playbook/
    - **Producer (Content / CTO)** — drafts assets or technical PRs; cannot publish.
    - **Independent QA (CQA)** — verifies facts, visual checks, hashes, and runs `signalos_check.py` for zero-auth readback.
    - **Publisher** — publishes only CQA-signed artifacts.
-5. **Run a 14-day baseline** across major AI search engines (ChatGPT, Perplexity, Gemini, Claude, Copilot, Google AI Overviews) before changing your SOP.
+5. **Run a 14-day baseline** across major AI search engines before changing your SOP.
 
 ---
 

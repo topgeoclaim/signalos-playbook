@@ -3,7 +3,7 @@
 > **Rule of Maintenance (No Patch Stacking):** Never append "Section 17 overrides Section 4" at the bottom of this file. Always edit the relevant section in place and bump the version number (`v2.1`, `v2.2`, etc.).
 
 ## 1. Mission & Active Brands
-- **Objective:** Build verifiable search (Google/Bing) and AI citation visibility (ChatGPT, Perplexity, Gemini, Claude, Copilot, Google AI Overviews) for active brands.
+- **Objective:** Build verifiable search (Google/Bing) and AI citation visibility for active brands.
 - **Active Brands:** `[Brand A]`, `[Brand B]`, `[Brand C]` (freeze all non-active brands; never mix brand assets or links).
 
 ## 2. Hard Red Lines & Human Approval Queue

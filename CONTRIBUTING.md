@@ -7,7 +7,7 @@ Thank you for your interest in contributing to **SignalOS Playbook**! We welcome
 1. **Verification & Readback Scripts (`/scripts`)**
    - Lightweight Python or Node.js CLI tools for zero-auth URL readback, JSON-LD `sameAs` validation, and `llms.txt` checks.
 2. **AI Visibility Retest Rubrics (`/rubrics`)**
-   - Clean templates for tracking 20–50 buyer prompts across ChatGPT, Perplexity, Gemini, Claude, Copilot, and Google AI Overviews.
+   - Clean templates for tracking 20–50 buyer prompts across AI search engines.
 3. **Vertical Compliance Packs (`/packs`)**
    - Domain-specific CQA guardrails for regulated industries (Legal, Healthcare/Clinics, Accounting/Tax, Recruitment, FinTech).
 4. **Multi-Agent Framework Adapters (`/adapters`)**
