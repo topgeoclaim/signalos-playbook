@@ -8,7 +8,17 @@
 
 # SignalOS Playbook
 
-> **A QA-gated multi-agent operating system architecture and zero-auth readback toolkit that turns brand expertise into verified authority signals cited by Google and AI search engines.**
+> **Stop publishing AI slop. Engineer machine-verified trust.**
+
+**SignalOS is the open-source AI GEO Information Engineering OS.** It turns verified business facts into pages that crawlers can reach, buyers can check and reviewers can test without signing in.
+
+The workflow targets Google, Bing, ChatGPT, Claude, Gemini, Perplexity, Microsoft Copilot and Grok for visibility audits. The CLI checks public website signals. Engine retests are a separate step. A passing check cannot predict indexing, ranking or citation.
+
+**SignalOS is the open standard ($0, MIT). [TopGEOClaim](https://topgeoclaim.com/) is the engineering team that builds and runs it for your brand every month.**
+
+[Watch the SignalOS workflow demo (MP4, 18.4 seconds)](assets/signalos-v2-1080x1350.mp4)
+
+This illustration replays one saved run from 12 Dec 2026 at 21:02 SGT. The counters animate between recorded check results. The 106 sitemap entries belong to that snapshot. The animation does not show live events.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Self-Host: Free](https://img.shields.io/badge/Self--Host-Free%20%28MIT%29-success.svg)](#self-host-free-vs-managed-by-topgeoclaim)
@@ -16,7 +26,13 @@
 [![Managed Service: TopGEOClaim](https://img.shields.io/badge/Managed%20by-TopGEOClaim-4051A9.svg)](https://topgeoclaim.com/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-blueviolet.svg)](CONTRIBUTING.md)
 
-**Self-host free ($0, MIT) with your own models and stack — or let the creators at [TopGEOClaim](https://topgeoclaim.com/) run managed monthly SEO & GEO delivery for your business.**
+## The 3-Layer Signal Stack
+
+| Layer | Signal | What can go wrong | What to build and check |
+|---|---|---|---|
+| 1 | **AI Bot Welcome** | A crawler cannot reach the page or identify the business. | Check `robots.txt` access for Bingbot, submit changed URLs through IndexNow, maintain `llms.txt`, test `Accept: text/markdown` and check the `Organization` and `sameAs` fields in JSON-LD. |
+| 2 | **AI Wiki** | A buyer finds an answer without the source or date needed to trust it. | Publish one clear answer per buyer question, cite the primary source and record when someone last verified it. |
+| 3 | **Zero-Auth Proof** | A signed-in preview hides a broken public page or an outdated claim. | Separate writing, review and publishing. Lock the reviewed files with SHA-256. Apply five visual checks across three video ratios and eight distribution surfaces. Fetch the public URL without signing in, verify HTTP 200 and compare the content. Record retests across six AI search engines separately. |
 
 ---
 

@@ -17,6 +17,19 @@
    - **Tier S Flagship (1–2/week):** Blender 3D (`bpy`/EEVEE) reusable backdrop composited with razor-sharp 2D code-rendered UI (HTML5 Canvas / SVG / Remotion) via FFmpeg.
    - **Tier A Daily (30–60s):** Reusable 60fps 2D code templates answering one sharp buyer question with cited facts.
    - **Hard Visual Rule:** Never render monospace code, terminal logs, or metric cards with generative AI video; every on-screen number must trace to a saved audit run or live official page.
+
+**Video export and review**
+
+One responsive template places the interface over a reusable Blender scene or a code-rendered background. Reflow panels for each frame before encoding **H.264 (`yuv420p`) with AAC audio**. Keep text, logos and controls inside the margins below. Measure each percentage from its own edge.
+
+| Master | Destinations | Minimum clear margins |
+|---|---|---|
+| 9:16 · 1080 × 1920 | YouTube Shorts, TikTok, Instagram Reels, Facebook Reels | Top 14%, bottom 22%, right 15% |
+| 4:5 · 1080 × 1350 | X, LinkedIn Feed, Instagram Feed, Facebook Feed | 6% on every edge |
+| 16:9 · 1920 × 1080 | Website hero or column (optional muted loop), YouTube landscape, LinkedIn article | Top, left and right 6%, bottom 12% |
+
+The eight distribution surfaces are the website, LinkedIn, YouTube, X, Facebook, Instagram, TikTok and Instagram Reels. The table separates placement formats on each surface. Review three decoded frames per master against the same saved data before release. Exporting a file does not authorize a post.
+
 - **Capacity Priority Rule:** Quality over volume. If capacity is tight: `Weekly Briefing / Core Pages > Daily Carousel > Short Video`.
 
 ## 4. Independent CQA Gate (Fact + 5-Point Visual Check)

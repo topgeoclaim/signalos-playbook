@@ -4,6 +4,14 @@ This document explains how **SignalOS** structures an 11-agent autonomous growth
 
 ---
 
+## The 3-Layer Signal Stack
+
+| Layer | Signal | What can go wrong | What to build and check |
+|---|---|---|---|
+| 1 | **AI Bot Welcome** | A crawler cannot reach the page or identify the business. | Check `robots.txt` access for Bingbot, submit changed URLs through IndexNow, maintain `llms.txt`, test `Accept: text/markdown` and check the `Organization` and `sameAs` fields in JSON-LD. |
+| 2 | **AI Wiki** | A buyer finds an answer without the source or date needed to trust it. | Publish one clear answer per buyer question, cite the primary source and record when someone last verified it. |
+| 3 | **Zero-Auth Proof** | A signed-in preview hides a broken public page or an outdated claim. | Separate writing, review and publishing. Lock the reviewed files with SHA-256. Apply five visual checks across three video ratios and eight distribution surfaces. Fetch the public URL without signing in, verify HTTP 200 and compare the content. Record retests across six AI search engines separately. |
+
 ## 1. The 11-Seat Role Topology
 
 | Layer | Seat(s) | Core Responsibility | Hard Boundary (Cannot Do) |
@@ -64,4 +72,16 @@ Generative video models routinely blur monospace code, distort UI borders, and h
 **Core visual rules:**
 - **Never delegate text or metrics to generative AI video:** Every terminal log, chart label, and KPI card is rendered programmatically so typography stays 100% legible.
 - **On-screen numbers must be real:** Every displayed metric must trace back to a saved CLI audit run (such as `tools/signalos_check.py`) or live official documentation.
-- **Mandatory 5-point visual gate:** CQA checks typography/layout, platform safe zones (4:5 and 9:16), anti-AI-slop hygiene (zero raw `**` markdown markers), verified on-screen data, and brand visual consistency (see `templates/CQA-CHECKLIST.md`).
+- **Mandatory 5-point visual gate:** CQA checks typography/layout, platform safe zones for all three masters, anti-AI-slop hygiene (zero raw `**` markdown markers), verified on-screen data, and brand visual consistency (see `templates/CQA-CHECKLIST.md`).
+
+### Three masters for eight surfaces
+
+One responsive template places the interface over a reusable Blender scene or a code-rendered background. Reflow panels for each frame before encoding **H.264 (`yuv420p`) with AAC audio**. Keep text, logos and controls inside the margins below. Measure each percentage from its own edge.
+
+| Master | Destinations | Minimum clear margins |
+|---|---|---|
+| 9:16 · 1080 × 1920 | YouTube Shorts, TikTok, Instagram Reels, Facebook Reels | Top 14%, bottom 22%, right 15% |
+| 4:5 · 1080 × 1350 | X, LinkedIn Feed, Instagram Feed, Facebook Feed | 6% on every edge |
+| 16:9 · 1920 × 1080 | Website hero or column (optional muted loop), YouTube landscape, LinkedIn article | Top, left and right 6%, bottom 12% |
+
+The eight distribution surfaces are the website, LinkedIn, YouTube, X, Facebook, Instagram, TikTok and Instagram Reels. The table separates placement formats on each surface. Review three decoded frames per master against the same saved data before release. Exporting a file does not authorize a post.
