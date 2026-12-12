@@ -10,6 +10,14 @@ Use this checklist before issuing `PASS` on any deliverable and before marking a
 - [ ] **De-AI-ification:** Plain, specific, non-fluffy language; no generic AI clichés or empty hype.
 - [ ] **Verdict:** Issue `PASS (SHA-256: <hash>)` to Publishing, or `REJECT` with exact line-level fixes back to COS.
 
+## Part A2: Visual & Video Acceptance Gate (5 Mandatory Checks)
+Apply to every graphic card, PDF carousel, infographic, and video pack (any failure triggers `REJECT`):
+- [ ] **1. Text & Layout Legibility:** Zero overlapping text, edge clipping, garbled characters, or font sizes too small for mobile screens.
+- [ ] **2. Platform Safe Zones:** Critical headlines and data sit clear of profile avatars, captions, and bottom UI overlays (4:5 X/LinkedIn, 9:16 Shorts).
+- [ ] **3. Anti-AI-Slop Hygiene:** Zero distorted AI imagery, zero generic cliché openers, and zero raw markdown markers (e.g., literal `**`) in plain-text social copy.
+- [ ] **4. Verified On-Screen Numbers:** Every chart value, KPI, or terminal line traces directly to a saved audit file (e.g., `tools/signalos_check.py`) or live official page.
+- [ ] **5. Brand Consistency & Keyframes:** Logo, palette, and domain match the target brand 100%; every video submission includes 3 keyframes (start, mid, end).
+
 ## Part B: Post-Publish Zero-Auth Readback (Published -> Live-Verified)
 - [ ] **Unauthenticated Fetch:** Request the public URL without cookies or logged-in session state.
 - [ ] **HTTP & Canonical Check:** Confirm `200 OK` and valid canonical URL (not a draft preview or redirect loop).
