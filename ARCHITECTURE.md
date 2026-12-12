@@ -11,8 +11,8 @@ This document explains how **SignalOS** structures an 11-agent autonomous growth
 | **Strategy & Audit** | **ThinkTank** | Market/competitor research, decision memos, weekly topic packs, fleet quality audits | Cannot publish, contact clients, spend money, or make final approvals |
 | **Dispatch** | **COS** | Single intake & dispatch point; opens handoff cards with 1 owner, 1 done test, and 1 deadline | Does not write content or publish |
 | **Production** | **Content / Content-2** | Research, source-backed buyer answers, visual packs, Wiki-grade pages, weekly briefings | Cannot self-approve or publish |
-| **Engineering** | **CTO** | Website pages, `sitemap.xml`, `llms.txt`, JSON-LD (`Organization`, `sameAs`, `FAQPage`), redirects | Cannot publish unverified marketing claims |
-| **Independent QA** | **CQA** | Same-version SHA-256 verification, source audit, brand-isolation check, zero-auth public readback | Cannot edit drafts or publish |
+| **Engineering** | **CTO** | Website pages, `sitemap.xml`, `llms.txt`, JSON-LD (`Organization`, `sameAs`, `FAQPage`), redirects, code/3D visual templates | Cannot publish unverified marketing claims |
+| **Independent QA** | **CQA** | Same-version SHA-256 verification, source audit, 5-point visual gate, brand-isolation check, zero-auth public readback | Cannot edit drafts or publish |
 | **Distribution** | **Publishing / Publishing-2** | Publishes CQA-approved artifacts to brand-owned channels and returns public URLs | Cannot publish anything without a matching CQA `PASS` hash |
 | **Inbound Interfaces** | **X / WhatsApp / Telegram** | Captures human links, voice/text briefs, and quick commands into the COS queue | Cannot bypass COS or CQA for publishing |
 
@@ -47,3 +47,19 @@ A deliverable is only registered in `live-verified.md` after CQA executes an **u
 - Expected brand author/domain
 - Body content matches the CQA-approved SHA-256 version
 - No accidental cross-brand mentions or broken canonical tags
+
+---
+
+## 5. Visual & Video Production Layer (Code-Rendered UI + 3D/2D Hybrid)
+
+Generative video models routinely blur monospace code, distort UI borders, and hallucinate numbers. SignalOS separates **visual craftsmanship** from **daily throughput** using a two-tier code-driven pipeline:
+
+| Tier | Cadence & Use Case | Rendering Pipeline | Verification Rule |
+|---|---|---|---|
+| **Flagship (Tier S)** | 1–2 assets/week (launches, hero films, pinned posts) | **Blender 3D (`bpy` + EEVEE)** renders reusable 3D lighting/glass backdrops, composited via FFmpeg with razor-sharp **2D code-rendered UI** (HTML5 Canvas / SVG / Remotion) | 3 keyframes (start/mid/end) + same-day audit data source required for CQA |
+| **Daily Reusable (Tier A)** | Routine LinkedIn carousels, X posts, short clips | **HTML/SVG -> headless browser** vector exports (5–8 slide PDF carousels, high-DPI infographics) + reusable 60fps 2D code templates | Same 5-point visual CQA gate before `PASS` |
+
+**Core visual rules:**
+- **Never delegate text or metrics to generative AI video:** Every terminal log, chart label, and KPI card is rendered programmatically so typography stays 100% legible.
+- **On-screen numbers must be real:** Every displayed metric must trace back to a saved CLI audit run (such as `tools/signalos_check.py`) or live official documentation.
+- **Mandatory 5-point visual gate:** CQA checks typography/layout, platform safe zones (4:5 and 9:16), anti-AI-slop hygiene (zero raw `**` markdown markers), verified on-screen data, and brand visual consistency (see `templates/CQA-CHECKLIST.md`).
