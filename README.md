@@ -145,6 +145,12 @@ signalos-playbook/
 ├── ARCHITECTURE.md                  # Deep dive: roles, visual production layer & anti-drift rules
 ├── CONTRIBUTING.md                  # How to contribute rubrics, scripts & vertical playbooks
 ├── LICENSE                          # MIT License
+├── packs/                           # Vertical CQA guardrail addenda
+│   ├── README.md                    # Pack index & applicability notes
+│   ├── legal.md
+│   ├── clinics.md
+│   ├── accounting-tax.md
+│   └── recruitment-hr.md
 ├── tools/
 │   └── signalos_check.py            # Zero-dependency public readback & AI readiness CLI
 ├── assets/
@@ -179,7 +185,7 @@ We are actively looking for contributors in the GEO, SEO, and Multi-Agent System
 - [x] **Automated Zero-Auth Readback CLI** (`tools/signalos_check.py` — v1 live! PRs welcome for multi-URL batch mode & CSV/HTML export)
 - [x] **Code-Rendered Visual & 5-Point Visual CQA Standard** (HTML/SVG vector carousels, Blender 3D + 2D UI hybrid pipeline in `ARCHITECTURE.md` & `templates/CQA-CHECKLIST.md`)
 - [ ] **20-Question AI Visibility Retest Harness** (structured JSON/CSV rubric for weekly multi-LLM citation tracking)
-- [ ] **Vertical Compliance Packs** (CQA guardrails for Legal, Medical/Clinics, Accounting/Tax, and B2B SaaS)
+- [x] **Vertical Compliance Packs** ([CQA guardrails](packs/README.md) for Legal, Medical/Clinics, Accounting/Tax, and Recruitment/HR)
 - [ ] **Framework Adapters** (reference configs for OpenBot, CrewAI, LangGraph, and AutoGen)
 
 Check [CONTRIBUTING.md](CONTRIBUTING.md) or open an issue to jump in!
