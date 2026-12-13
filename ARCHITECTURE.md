@@ -1,6 +1,6 @@
 # SignalOS Architecture Deep Dive
 
-This document explains how **SignalOS** structures an 11-agent autonomous growth pipeline so that high-trust B2B brands can run continuous GEO (Generative Engine Optimization) and multi-channel content operations without hallucinations or rule drift.
+TopGEOClaim describes its own SignalOS setup as 13 seats, with nine core roles and four chat intake roles. The assignments below are recommendations for teams building a similar workflow.
 
 ---
 
@@ -12,7 +12,7 @@ This document explains how **SignalOS** structures an 11-agent autonomous growth
 | 2 | **AI Wiki** | A buyer finds an answer without the source or date needed to trust it. | Publish one clear answer per buyer question, cite the primary source and record when someone last verified it. |
 | 3 | **Zero-Auth Proof** | A signed-in preview hides a broken public page or an outdated claim. | Separate writing, review and publishing. Lock the reviewed files with SHA-256. Apply five visual checks across three video ratios and eight distribution surfaces. Fetch the public URL without signing in, verify HTTP 200 and compare the content. Record retests across six AI search engines separately. |
 
-## 1. The 11-Seat Role Topology
+## 1. The 13-Seat Role Topology
 
 | Layer | Seat(s) | Core Responsibility | Hard Boundary (Cannot Do) |
 |---|---|---|---|
@@ -22,9 +22,33 @@ This document explains how **SignalOS** structures an 11-agent autonomous growth
 | **Engineering** | **CTO** | Website pages, `sitemap.xml`, `llms.txt`, JSON-LD (`Organization`, `sameAs`, `FAQPage`), redirects, code/3D visual templates | Cannot publish unverified marketing claims |
 | **Independent QA** | **CQA** | Same-version SHA-256 verification, source audit, 5-point visual gate, brand-isolation check, zero-auth public readback | Cannot edit drafts or publish |
 | **Distribution** | **Publishing / Publishing-2** | Publishes CQA-approved artifacts to brand-owned channels and returns public URLs | Cannot publish anything without a matching CQA `PASS` hash |
-| **Inbound Interfaces** | **X / WhatsApp / Telegram** | Captures human links, voice/text briefs, and quick commands into the COS queue | Cannot bypass COS or CQA for publishing |
+| **Market signals** | **X** | Planned read-only monitoring of public signals | Cannot post |
+| **Chat intake** | **WhatsApp / Telegram / Slack / Discord** | Forward incoming requests to COS | Cannot bypass COS or CQA for publishing |
 
 If you use multi-provider failover, keep the same review and approval checks when switching providers.
+
+## Cross-vendor multi-model routing (all 13 seats · BYOK vs. Managed)
+
+The Python CLI and [signalos-web](https://github.com/topgeoclaim/signalos-web) each run seven checks without a model API key or AI subscription. The MIT tools do not include model routing. **Self-Host (MIT + BYOK).** Bring your own provider keys and set up routing for the full workflow. **TopGEOClaim Managed Delivery** handles provider accounts, independent review and corrections.
+
+### Recommended model families by seat
+| Seat | Job | Suggested family · reasoning tier | Suggested cross-vendor failover |
+| --- | --- | --- | --- |
+| COS | Assign work, set deadlines and flag decisions for approval. | Anthropic Claude · medium | Recommended |
+| ThinkTank | Research buyer questions and recommend topics. | Google Gemini flagship · medium | Recommended |
+| Content | Write answers and scripts from cited sources. | OpenAI GPT · high | Recommended |
+| Content-2 | Produce sourced copy, diagrams and carousels. | OpenAI GPT · high | Recommended |
+| CTO | Build pages, render video and maintain scripts. | OpenAI GPT · high | Recommended |
+| CQA | Check sources, file hashes and public pages signed out. | Anthropic Claude · medium | Recommended |
+| Publishing | Publish approved files to brand channels and return links. | Anthropic Claude · medium | Recommended |
+| Publishing-2 | Keep brand queues separate and publish approved files. | Anthropic Claude · medium | Recommended |
+| X | Planned. Read public signals only. No posting. | Anthropic Claude · medium | Recommended |
+| WhatsApp Orchestrator | Forward incoming messages to COS. | Anthropic Claude · light, fast | Routing only |
+| Telegram Orchestrator | Forward incoming messages to COS. | Anthropic Claude · light, fast | Routing only |
+| Slack Orchestrator | Forward incoming messages to COS. | OpenAI GPT · light, fast | Routing only |
+| Discord Orchestrator | Forward incoming messages to COS. | OpenAI GPT · light, fast | Routing only |
+
+Model families are examples. Match the tier to the task. Use different vendors and model families for writing and review. Configure automatic cross-vendor failover for the first nine seats, pausing if a switch would break that separation. Run scripts to check image margins and blocked terms before review. Match the approved SHA-256 hash before release, then check HTTP 200 and compare the live copy signed out.
 
 ---
 
