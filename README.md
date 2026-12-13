@@ -8,6 +8,9 @@
 
 # SignalOS Playbook
 
+**Service as a Software · Sell Work, Not Software**
+Trace a public answer back to the source your reviewer approved. Run the checks yourself or use TopGEOClaim Managed Delivery.
+
 > **Stop publishing AI slop. Engineer machine-verified trust.**
 
 **SignalOS is the open-source AI GEO Information Engineering OS.** It turns verified business facts into pages that crawlers can reach, buyers can check and reviewers can test without signing in.
