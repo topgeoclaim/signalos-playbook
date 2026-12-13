@@ -12,7 +12,7 @@
 
 **SignalOS is the open-source AI GEO Information Engineering OS.** It turns verified business facts into pages that crawlers can reach, buyers can check and reviewers can test without signing in.
 
-The workflow targets Google, Bing, ChatGPT, Claude, Gemini, Perplexity, Microsoft Copilot and Grok for visibility audits. The CLI checks public website signals. Engine retests are a separate step. A passing check cannot predict indexing, ranking or citation.
+The CLI checks public website signals. Engine retests are a separate step. A passing check cannot predict indexing, ranking or citation.
 
 **SignalOS is the open standard ($0, MIT). [TopGEOClaim](https://topgeoclaim.com/) is the engineering team that builds and runs it for your brand every month.**
 
@@ -76,11 +76,29 @@ Add `--json` for CI / CQA automation pipelines. Real output on `topgeoclaim.com`
 
 ## Why SignalOS?
 
-Most AI marketing tools fail professional B2B brands for two opposite reasons:
-1. **GEO monitoring dashboards** show you where you are invisible in AI search results, but leave all execution to manual teams.
-2. **Generic AI content agents** generate high volume, but hallucinate facts, break brand voice, and publish unverified claims that regulated or high-trust businesses cannot risk.
+**A release can pass review and still show the wrong text.** Keep the approved file, check its hash before publishing and compare the public page with it while signed out.
 
-**SignalOS** solves this with **separation of powers**: the agent that writes content can never approve it, the agent that approves it can never publish it, and nothing counts as "done" until an independent agent fetches the live public URL without cookies or login state and verifies the exact published text.
+![Typical scope of monitoring, unchecked posting and SignalOS. MIT tools check raw HTML and expose the weights. A team produces visuals, reviews changes and verifies the public result.](./assets/signalos-vs-alternatives.svg)
+
+*Typical category scope; products vary. A cross means the step is not part of that category's default scope, not that a product fails.*
+
+Monitoring tools typically flag gaps. Many auto-posters can publish without a second reader. A dash below has the same meaning as a cross.
+
+| What gets checked or delivered? | Monitoring-only GEO tools | Unchecked AI auto-posters | SignalOS · MIT + workflow |
+| --- | :---: | :---: | --- |
+| Raw HTML before JavaScript | — | — | ✓ **MIT tools.** Web and the zero-dependency Python CLI run seven checks and export JSON. |
+| 3-Layer Signal Stack | — | — | ✓ **MIT guide.** AI Bot Welcome checks access. AI Wiki adds a source and date. Zero-Auth Proof checks the live result. |
+| Accurate labels on visuals | — | — | ✓ **Team.** Render 2D text in code, optionally over 3D scenes. Check every number against its source. |
+| Independent review | — | — | ✓ **Team.** Separate writing, [QA](https://github.com/topgeoclaim/signalos-playbook/blob/c5d431ddec2904575afd32c604db854ad9f19c7a/templates/CQA-CHECKLIST.md) and publishing. Lock the reviewed files with SHA-256 so edits trigger another review. |
+| Signed-out verification | — | — | ✓ **Team.** Open the public URL without cookies and compare the visible copy with the approved version. |
+| Sensitive decisions | — | — | ✓ **Both.** Four [MIT industry checklists](https://github.com/topgeoclaim/signalos-playbook/blob/c5d431ddec2904575afd32c604db854ad9f19c7a/packs/README.md) flag issues. People approve sensitive actions. |
+| Transparent scoring | — | — | ✓ **MIT code.** Both projects publish their scoring rules under MIT. Inspect every point in the [Web weights](https://github.com/topgeoclaim/signalos-web#scores). |
+
+One local Web audit of the TopGEOClaim homepage took **under 5 seconds** on 13 Dec 2026, excluding setup and browser time. Other pages can take longer.
+
+![Run the audit, apply the three-layer method, render visuals, review the exact files and publish across channels. Check the result signed out and send any discrepancy back for another audit.](./assets/signalos-stack-flow.svg)
+
+The [review checklist](templates/CQA-CHECKLIST.md) tells the reviewer what to compare. The [operating template](templates/SOP-TEMPLATE.md) marks decisions for human approval. Your team or a managed operator runs the workflow.
 
 ---
 
@@ -133,7 +151,7 @@ SignalOS is open-core under the MIT License. You can deploy the entire methodolo
 | **Your Role** | Full setup, prompting, QA & publishing | Verify business facts and approve monthly answers and visuals; we handle publishing |
 
 > Want our team to handle monthly SEO & GEO delivery for your brand?  
-> **[See a Live Diagnosis Sample](https://app.topgeoclaim.com/diagnosis-sample#result)** · **[View Monthly Pricing](https://topgeoclaim.com/pricing/#monthly-pricing)** · **[Contact TopGEOClaim](https://topgeoclaim.com/contact/)** · or email `support@topgeoclaim.com`.
+> **[View Monthly Pricing](https://topgeoclaim.com/pricing/#monthly-pricing)** · **[Contact TopGEOClaim](https://topgeoclaim.com/contact/)** · or email `support@topgeoclaim.com`.
 
 ---
 
