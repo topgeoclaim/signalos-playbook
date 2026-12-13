@@ -32,21 +32,28 @@ If you use multi-provider failover, keep the same review and approval checks whe
 The Python CLI and [signalos-web](https://github.com/topgeoclaim/signalos-web) each run seven checks without a model API key or AI subscription. The MIT tools do not include model routing. **Self-Host (MIT + BYOK).** Bring your own provider keys and set up routing for the full workflow. **TopGEOClaim Managed Delivery** handles provider accounts, independent review and corrections.
 
 ### Recommended model families by seat
-| Seat | Job | Suggested family · reasoning tier | Suggested cross-vendor failover |
-| --- | --- | --- | --- |
-| COS | Assign work, set deadlines and flag decisions for approval. | Anthropic Claude · medium | Recommended |
-| ThinkTank | Research buyer questions and recommend topics. | Google Gemini flagship · medium | Recommended |
-| Content | Write answers and scripts from cited sources. | OpenAI GPT · high | Recommended |
-| Content-2 | Produce sourced copy, diagrams and carousels. | OpenAI GPT · high | Recommended |
-| CTO | Build pages, render video and maintain scripts. | OpenAI GPT · high | Recommended |
-| CQA | Check sources, file hashes and public pages signed out. | Anthropic Claude · medium | Recommended |
-| Publishing | Publish approved files to brand channels and return links. | Anthropic Claude · medium | Recommended |
-| Publishing-2 | Keep brand queues separate and publish approved files. | Anthropic Claude · medium | Recommended |
-| X | Planned. Read public signals only. No posting. | Anthropic Claude · medium | Recommended |
-| WhatsApp Orchestrator | Forward incoming messages to COS. | Anthropic Claude · light, fast | Routing only |
-| Telegram Orchestrator | Forward incoming messages to COS. | Anthropic Claude · light, fast | Routing only |
-| Slack Orchestrator | Forward incoming messages to COS. | OpenAI GPT · light, fast | Routing only |
-| Discord Orchestrator | Forward incoming messages to COS. | OpenAI GPT · light, fast | Routing only |
+
+Use the last column to assign work and choose specialist skills. The examples describe responsibilities in the managed workflow. You can run the public checks without installing any of these skills.
+
+| Seat | Job | Suggested family · reasoning tier | Suggested cross-vendor failover | Core Skills / Capabilities |
+| --- | --- | --- | --- | --- |
+| COS | Assign work, set deadlines and flag decisions for approval. | Anthropic Claude · medium | Recommended | Keep only the context needed for each task. Dispatch work across seats, check the handoff ledger and maintain managed-chat isolation. |
+| ThinkTank | Research buyer questions and recommend topics. | Google Gemini flagship · medium | Recommended | Audit GEO evidence, compare market offers and prepare decision memos, editorial plans and visual briefs. Use `competitor-profiling`, `ai-seo`, `cro` and `last30days`. |
+| Content | Write answers and scripts from cited sources. | OpenAI GPT · high | Recommended | Apply brand guidelines to LinkedIn PDF carousels, B2B videos and caption specs. Write and lay out pages with `humanizer`, `copywriting`, `copy-editing`, `ai-seo`, `cro`, `design-taste-frontend`, `better-typography` and `pdf`. Use `remotion-best-practices` and `remotion-captions` for video. |
+| Content-2 | Produce sourced copy, diagrams and carousels. | OpenAI GPT · high | Recommended | Apply brand guidelines to LinkedIn PDF carousels, B2B videos and caption specs. Write and lay out pages with `humanizer`, `copywriting`, `copy-editing`, `ai-seo`, `cro`, `design-taste-frontend`, `better-typography` and `pdf`. Use `remotion-best-practices` and `remotion-captions` for video. |
+| CTO | Build pages, render video and maintain scripts. | OpenAI GPT · high | Recommended | Fix pre-JavaScript HTML and schema markup. Assemble release evidence. Use `site-architecture`, `workers-best-practices`, `core-web-vitals`, `web-perf`, `webapp-testing`, `security-audit`, `design-taste-frontend`, `better-typography`, `remotion-best-practices` and `remotion-captions`. |
+| CQA | Check sources, file hashes and public pages signed out. | Anthropic Claude · medium | Recommended | Screen brand claims, check audio and visuals, match the approved SHA-256 digest and verify the live page signed out. Use `humanizer`, `copy-editing`, `ai-seo`, `webapp-testing`, `web-perf` and `security-audit`. |
+| Publishing | Publish approved files to brand channels and return links. | Anthropic Claude · medium | Recommended | Use one specialist skill for LinkedIn. Check the account and approved files before publishing, then verify the public link signed out. |
+| Publishing-2 | Keep brand queues separate and publish approved files. | Anthropic Claude · medium | Recommended | Use one specialist skill for LinkedIn. Check the account and approved files before publishing, then verify the public link signed out. |
+| X | Planned. Read public signals only. No posting. | Anthropic Claude · medium | Recommended | Planned, read-only. Use `last30days` to scan public market signals for potential leads and prepare evidence briefs. No outreach. |
+| WhatsApp Orchestrator | Forward incoming messages to COS. | Anthropic Claude · light, fast | Routing only | Optional. Use one intake skill to route requests, keep clients separate and treat messages as untrusted input to guard against prompt injection. Format replies for WhatsApp. |
+| Telegram Orchestrator | Forward incoming messages to COS. | Anthropic Claude · light, fast | Routing only | Optional. Use one intake skill to route requests, keep clients separate and treat messages as untrusted input to guard against prompt injection. Format replies for Telegram. |
+| Slack Orchestrator | Forward incoming messages to COS. | OpenAI GPT · light, fast | Routing only | Optional. Use one intake skill to route requests, keep clients separate and treat messages as untrusted input to guard against prompt injection. Format replies for Slack. |
+| Discord Orchestrator | Forward incoming messages to COS. | OpenAI GPT · light, fast | Routing only | Optional. Use one intake skill to route requests, keep clients separate and treat messages as untrusted input to guard against prompt injection. Format replies for Discord. |
+
+Note: The 7 MIT Pre-JS diagnostic checks run standalone with zero model or skill dependencies. The skill stack above documents the full 13-seat managed workflow; third-party open-source skills remain under their respective licenses (MIT / Apache-2.0), while proprietary compliance checklists and internal runbooks are not included in the public repo.
+
+The license examples above apply only to skills released under those terms. The two Remotion skills follow their respective licenses. See the [official Remotion skills documentation](https://www.remotion.dev/docs/agents/skills).
 
 Model families are examples. Match the tier to the task. Use different vendors and model families for writing and review. Configure automatic cross-vendor failover for the first nine seats, pausing if a switch would break that separation. Run scripts to check image margins and blocked terms before review. Match the approved SHA-256 hash before release, then check HTTP 200 and compare the live copy signed out.
 
