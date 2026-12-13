@@ -25,7 +25,7 @@ This illustration replays one saved run from 12 Dec 2026 at 21:02 SGT. The count
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Self-Host: Free](https://img.shields.io/badge/Self--Host-Free%20%28MIT%29-success.svg)](#self-host-free-vs-managed-by-topgeoclaim)
-[![Architecture: 11-Agent](https://img.shields.io/badge/Architecture-11--Agent%20Pipeline-brightgreen.svg)](ARCHITECTURE.md)
+[![Architecture: TopGEOClaim 13-seat setup](https://img.shields.io/badge/Architecture-TopGEOClaim%2013--seat%20setup-brightgreen.svg)](ARCHITECTURE.md)
 [![Managed Service: TopGEOClaim](https://img.shields.io/badge/Managed%20by-TopGEOClaim-4051A9.svg)](https://topgeoclaim.com/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-blueviolet.svg)](CONTRIBUTING.md)
 
@@ -105,7 +105,7 @@ The [review checklist](templates/CQA-CHECKLIST.md) tells the reviewer what to co
 
 ---
 
-## System Architecture (11-Agent Separation of Powers)
+## System Architecture (TopGEOClaim’s 13-Seat Setup)
 
 ```mermaid
 flowchart LR

@@ -11,7 +11,7 @@ Thank you for your interest in contributing to **SignalOS Playbook**! We welcome
 3. **Vertical Compliance Packs (`/packs`)**
    - Domain-specific CQA guardrails for regulated industries (Legal, Healthcare/Clinics, Accounting/Tax, Recruitment, FinTech).
 4. **Multi-Agent Framework Adapters (`/adapters`)**
-   - Reference setups showing how to map the SignalOS 11-agent topology onto OpenBot, LangGraph, CrewAI, or AutoGen.
+   - Reference setups showing how to map TopGEOClaim’s 13-seat SignalOS setup onto OpenBot, LangGraph, CrewAI, or AutoGen.
 
 ## Contribution Rules
 
