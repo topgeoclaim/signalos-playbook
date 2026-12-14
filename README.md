@@ -8,6 +8,9 @@
 
 # SignalOS Playbook
 
+**SignalOS: Your Multi-Agent Operating Team for Visibility & Growth**  
+SignalOS is the multi-agent operating team behind the TopGEOClaim app.
+
 **Service as a Software · Sell Work, Not Software**
 Trace a public answer back to the source your reviewer approved. Run the checks yourself or use TopGEOClaim Managed Delivery.
 
@@ -25,9 +28,17 @@ This illustration replays one saved run from 12 Dec 2026 at 21:02 SGT. The count
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Self-Host: Free](https://img.shields.io/badge/Self--Host-Free%20%28MIT%29-success.svg)](#self-host-free-vs-managed-by-topgeoclaim)
-[![Architecture: TopGEOClaim 13-seat setup](https://img.shields.io/badge/Architecture-TopGEOClaim%2013--seat%20setup-brightgreen.svg)](ARCHITECTURE.md)
+[![Architecture: TopGEOClaim 9-seat active setup](https://img.shields.io/badge/Architecture-TopGEOClaim%209--seat%20active%20setup-brightgreen.svg)](ARCHITECTURE.md)
 [![Managed Service: TopGEOClaim](https://img.shields.io/badge/Managed%20by-TopGEOClaim-4051A9.svg)](https://topgeoclaim.com/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-blueviolet.svg)](CONTRIBUTING.md)
+
+## Companion MIT Tools
+
+| Repository | Role in the SignalOS Stack |
+|---|---|
+| [`signalos-web`](https://github.com/topgeoclaim/signalos-web) | Self-hosted web readiness checker for AI search and GEO (7 checks, JSON export). |
+| [`geo-signal-check`](https://github.com/topgeoclaim/geo-signal-check) | Read-only checker for public GEO readability signals on any website. |
+| [`outreach-draft-kit`](https://github.com/topgeoclaim/outreach-draft-kit) | Offline, drafts-only outreach email kit. Human confirms every draft; no automated sending. |
 
 ## The 3-Layer Signal Stack
 
@@ -35,7 +46,7 @@ This illustration replays one saved run from 12 Dec 2026 at 21:02 SGT. The count
 |---|---|---|---|
 | 1 | **AI Bot Welcome** | A crawler cannot reach the page or identify the business. | Check `robots.txt` access for Bingbot, submit changed URLs through IndexNow, maintain `llms.txt`, test `Accept: text/markdown` and check the `Organization` and `sameAs` fields in JSON-LD. |
 | 2 | **AI Wiki** | A buyer finds an answer without the source or date needed to trust it. | Publish one clear answer per buyer question, cite the primary source and record when someone last verified it. |
-| 3 | **Zero-Auth Proof** | A signed-in preview hides a broken public page or an outdated claim. | Separate writing, review and publishing. Lock the reviewed files with SHA-256. Apply five visual checks across three video ratios and eight distribution surfaces. Fetch the public URL without signing in, verify HTTP 200 and compare the content. Record retests across six AI search engines separately. |
+| 3 | **Zero-Auth Proof** | A signed-in preview hides a broken public page or an outdated claim. | Separate writing, review and publishing. Run automated preflight checks before review, and lock high-impact files with SHA-256. Apply visual checks across three video ratios and eight distribution surfaces. Fetch public URLs without signing in, verify HTTP 200 and compare the content. Record retests across six AI search engines separately. |
 
 ---
 
@@ -92,9 +103,9 @@ Monitoring tools typically flag gaps. Many auto-posters can publish without a se
 | Raw HTML before JavaScript | — | — | ✓ **MIT tools.** Web and the zero-dependency Python CLI run seven checks and export JSON. |
 | 3-Layer Signal Stack | — | — | ✓ **MIT guide.** AI Bot Welcome checks access. AI Wiki adds a source and date. Zero-Auth Proof checks the live result. |
 | Accurate labels on visuals | — | — | ✓ **Team.** Render 2D text in code, optionally over 3D scenes. Check every number against its source. |
-| Independent review | — | — | ✓ **Team.** Separate writing, [QA](https://github.com/topgeoclaim/signalos-playbook/blob/c5d431ddec2904575afd32c604db854ad9f19c7a/templates/CQA-CHECKLIST.md) and publishing. Lock the reviewed files with SHA-256 so edits trigger another review. |
+| Independent review | — | — | ✓ **Team.** Separate writing, [QA](https://github.com/topgeoclaim/signalos-playbook/blob/main/templates/CQA-CHECKLIST.md) and publishing. Run automated preflight checks and lock high-impact files with SHA-256. |
 | Signed-out verification | — | — | ✓ **Team.** Open the public URL without cookies and compare the visible copy with the approved version. |
-| Sensitive decisions | — | — | ✓ **Both.** Four [MIT industry checklists](https://github.com/topgeoclaim/signalos-playbook/blob/c5d431ddec2904575afd32c604db854ad9f19c7a/packs/README.md) flag issues. People approve sensitive actions. |
+| Sensitive decisions | — | — | ✓ **Both.** Four [MIT industry checklists](https://github.com/topgeoclaim/signalos-playbook/blob/main/packs/README.md) flag issues. People approve sensitive actions. |
 | Transparent scoring | — | — | ✓ **MIT code.** Both projects publish their scoring rules under MIT. Inspect every point in the [Web weights](https://github.com/topgeoclaim/signalos-web#scores). |
 
 One local Web audit of the TopGEOClaim homepage took **under 5 seconds** on 13 Dec 2026, excluding setup and browser time. Other pages can take longer.
@@ -105,23 +116,27 @@ The [review checklist](templates/CQA-CHECKLIST.md) tells the reviewer what to co
 
 ---
 
-## System Architecture (TopGEOClaim’s 13-Seat Setup)
+## System Architecture (TopGEOClaim’s 9-Seat Active Setup)
 
 ```mermaid
 flowchart LR
-    A["Human Brief / Schedule / Inbound Signals"] --> B["COS (Dispatcher)<br/>Opens handoff card, sets owner & done test"]
-    B --> C1["Content Desk (x2)<br/>Research, sourced answers, visual packs"]
-    B --> C2["CTO Desk<br/>Site structure, sitemap, llms.txt, JSON-LD, code/3D visuals"]
-    C1 --> D["CQA (Independent Gate)<br/>Fact check, visual 5-point gate, hash lock"]
-    D -->|Reject with exact diff| B
-    D -->|PASS with SHA-256| E["Publishing Desk (x2)<br/>Brand-isolated channel publishing"]
-    E --> F["CQA Zero-Auth Readback<br/>Unauthenticated HTTP check -> live-verified ledger"]
-    C2 --> F
-    F --> G["ThinkTank (Strategy & Audit)<br/>Market research, AI visibility audits, weekly briefs"]
+    A["Human Brief / Schedule / Inbound Signals"] --> B["COS (Dispatcher)<br/>Opens handoff card, assigns L1/L2/L3 lane"]
+    B --> C1["Content Desk (x2)<br/>Sourced buyer answers & Wiki packs"]
+    B --> C2["MediaOps Desk<br/>Video rendering, visuals & preflight checks"]
+    B --> C3["CTO Desk<br/>Site code, schema, cloud deploys & security"]
+    C1 --> P["Automated Preflight Gate<br/>Palette, blocked terms, UTM & code safety"]
+    C2 --> P
+    C3 --> P
+    P --> D["CQA (Independent Gate)<br/>L1 fast-check or L2/L3 full hash-locked review"]
+    D -->|Direct revision diff| C1
+    D -->|PASS / Human approval for L2-L3| E["Publishing Desk<br/>Single scheduled queue & brand isolation"]
+    E --> F["Zero-Auth Verification<br/>HTTP 200 check + CQA readback ledger"]
+    C3 --> F
+    F --> G["ThinkTank (Strategy & Audit)<br/>Market research, T+7 funnel review & weekly briefs"]
     G --> B
 ```
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for the full governance model, role boundaries, code/3D visual production pipeline, and zero-auth readback design.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full 9-seat active topology (plus optional chat intake bridges), risk-tiered release lanes, visual production pipeline, and zero-auth readback design.
 
 ---
 
@@ -129,12 +144,13 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full governance model, role bound
 
 | Pillar | What It Prevents | How SignalOS Enforces It |
 |---|---|---|
-| **Independent CQA Gate** | Hallucinations, unverified claims, rubber-stamping | Separate reviewer agent checks source links, SHA-256 content hash, and enforces a minimum review duration before issuing `PASS`. |
-| **Code-Rendered Visuals & 3D/2D Hybrid** | Garbled AI text, blurry UI overlays, generic slop | Monospace terminal logs, charts, and vector carousels are rendered in code (HTML/SVG/Canvas), paired with optional Blender 3D (`bpy`/EEVEE) backdrops and a mandatory 5-point visual CQA gate. |
-| **Zero-Auth Public Readback** | "Published" lies, draft-only URLs, broken links | After publishing, CQA fetches the live URL **without login/session cookies**, verifies HTTP 200 and body match, and logs it to `live-verified.md`. |
+| **Automated Preflight + Independent CQA Gate** | Hallucinations, unverified claims, avoidable rework loops | Automated local preflight catches formatting, blocked phrases, UTM gaps, and code-safety issues before review. A separate CQA reviewer then verifies sources and visual guardrails, locking high-impact releases with SHA-256 before issuing `PASS`. |
+| **Risk-Tiered Release Lanes (L1 / L2 / L3)** | Governance bottlenecks slowing routine educational posts | Routine brand educational posts (L1: zero spend, zero pricing, zero outreach) move through automated preflight and CQA fast-check into a scheduled publishing queue. Flagship videos, production deploys, public repos, spend, and outreach (L2/L3) require full hash-lock, human approval, and 100% zero-auth readback. |
+| **Code-Rendered Visuals & Dedicated MediaOps** | Garbled AI text, blurry UI overlays, engineering bottlenecks | Monospace terminal logs, charts, and vector carousels are rendered in code (HTML/SVG/Canvas/Remotion) by a dedicated MediaOps seat, separating video rendering from site engineering. |
+| **Zero-Auth Public Readback** | "Published" lies, draft-only URLs, broken links | High-impact releases are verified by CQA without cookies or login sessions (HTTP 200 + body match) and logged to `live-verified.md`. Routine L1 posts verify HTTP 200 on publish and undergo daily 20% zero-auth sampling. |
 | **Strict Brand Isolation** | Cross-brand contamination, personal account leaks | Each brand has isolated context files, prohibited terms, and dedicated brand channels. Personal accounts are hard-blocked. |
 | **Anti-Patch SOP Discipline** | Contradictory rules piling up over time | Rules live in a single canonical SOP edited in place with version bumps (`v2.0`, `v2.1`) rather than appending overriding footnotes. |
-| **Human-in-the-Loop Red Lines** | Unauthorized spend, cold outreach, account risk | Payments, cold external messages, first-time OAuth/2FA logins, and asset deletions automatically stop and log to a single human approval queue. |
+| **Human-in-the-Loop Red Lines** | Unauthorized spend, cold outreach, account risk | Payments, cold external messages, first-time OAuth/2FA logins, production site switches, new public repos, and asset deletions stop automatically for explicit human approval. |
 
 ---
 
@@ -163,7 +179,7 @@ SignalOS is open-core under the MIT License. You can deploy the entire methodolo
 ```text
 signalos-playbook/
 ├── README.md                        # Overview, CLI quickstart, self-host vs managed
-├── ARCHITECTURE.md                  # Deep dive: roles, visual production layer & anti-drift rules
+├── ARCHITECTURE.md                  # Deep dive: 9-seat active topology, lanes & visual pipeline
 ├── CONTRIBUTING.md                  # How to contribute rubrics, scripts & vertical playbooks
 ├── LICENSE                          # MIT License
 ├── packs/                           # Vertical CQA guardrail addenda
@@ -180,7 +196,7 @@ signalos-playbook/
 │   └── signalos-wordmark-dark.svg   # Dark-mode README wordmark
 └── templates/
     ├── SOP-TEMPLATE.md              # Fork-ready Multi-Agent GEO SOP (v2.0 structure)
-    └── CQA-CHECKLIST.md             # Independent acceptance, 5-point visual gate & readback rubric
+    └── CQA-CHECKLIST.md             # Independent acceptance, visual gate & readback rubric
 ```
 
 ---
@@ -191,10 +207,10 @@ signalos-playbook/
 2. **Fork this repo** and copy `templates/SOP-TEMPLATE.md` into your workspace.
 3. **Define your Active Brands** and hard red lines (prohibited claims, pricing rules, personal account blocks).
 4. **Wire at least 4 distinct roles** in your agent runtime (OpenBot, LangGraph, CrewAI, or custom):
-   - **Dispatcher (COS)** — owns task cards and completion criteria.
-   - **Producer (Content / CTO)** — drafts assets or technical PRs; cannot publish.
-   - **Independent QA (CQA)** — verifies facts, visual checks, hashes, and runs `signalos_check.py` for zero-auth readback.
-   - **Publisher** — publishes only CQA-signed artifacts.
+   - **Dispatcher (COS)** — owns task cards, risk lanes (L1/L2/L3), and completion criteria.
+   - **Producer (Content / MediaOps / CTO)** — drafts assets, renders visuals, or builds technical PRs; runs automated preflight; cannot publish.
+   - **Independent QA (CQA)** — verifies facts, visual guardrails, hashes on L2/L3 releases, and runs `signalos_check.py` for zero-auth readback.
+   - **Publisher** — publishes only CQA-cleared artifacts through a single brand-isolated queue.
 5. **Run a 14-day baseline** across major AI search engines before changing your SOP.
 
 ---
@@ -204,7 +220,8 @@ signalos-playbook/
 We are actively looking for contributors in the GEO, SEO, and Multi-Agent Systems community:
 
 - [x] **Automated Zero-Auth Readback CLI** (`tools/signalos_check.py` — v1 live! PRs welcome for multi-URL batch mode & CSV/HTML export)
-- [x] **Code-Rendered Visual & 5-Point Visual CQA Standard** (HTML/SVG vector carousels, Blender 3D + 2D UI hybrid pipeline in `ARCHITECTURE.md` & `templates/CQA-CHECKLIST.md`)
+- [x] **Code-Rendered Visual & Visual CQA Standard** (HTML/SVG vector carousels, Blender 3D + 2D UI hybrid pipeline in `ARCHITECTURE.md` & `templates/CQA-CHECKLIST.md`)
+- [x] **Companion MIT Utilities** ([`signalos-web`](https://github.com/topgeoclaim/signalos-web), [`geo-signal-check`](https://github.com/topgeoclaim/geo-signal-check), [`outreach-draft-kit`](https://github.com/topgeoclaim/outreach-draft-kit))
 - [ ] **20-Question AI Visibility Retest Harness** (structured JSON/CSV rubric for weekly multi-LLM citation tracking)
 - [x] **Vertical Compliance Packs** ([CQA guardrails](packs/README.md) for Legal, Medical/Clinics, Accounting/Tax, and Recruitment/HR)
 - [ ] **Framework Adapters** (reference configs for OpenBot, CrewAI, LangGraph, and AutoGen)
@@ -217,3 +234,5 @@ Check [CONTRIBUTING.md](CONTRIBUTING.md) or open an issue to jump in!
 
 Released under the [MIT License](LICENSE).  
 Architecture developed and battle-tested in production by **[TopGEOClaim](https://topgeoclaim.com/)** (Singapore) for QA-gated GEO & Managed Content Operations.
+
+*Trademarks belong to their respective owners. No affiliation or endorsement is implied.*
