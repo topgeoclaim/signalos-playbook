@@ -1,5 +1,9 @@
 # SignalOS Playbook changelog
 
+## 2026-12-18
+
+- Updated the README banner and its text alternative.
+
 ## 2026-12-14
 
 - Added [skills and capabilities by seat](ARCHITECTURE.md#recommended-model-families-by-seat) so teams can assign work and run the seven checks without installing the listed skills.

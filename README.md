@@ -1,10 +1,4 @@
-<p align="left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/signalos-wordmark-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/signalos-wordmark-light.svg">
-    <img alt="SignalOS — QA-Gated Multi-Agent GEO Engine by TopGEOClaim" src="assets/signalos-wordmark-light.svg" width="460">
-  </picture>
-</p>
+<img src="./assets/signalos-playbook.svg" alt="SignalOS Playbook. Build pages AI crawlers can reach and verify them without signing in. Open source · MIT. Three stacked layers lead to a check mark." width="820">
 
 # SignalOS Playbook
 
